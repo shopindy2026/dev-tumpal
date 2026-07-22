@@ -1,0 +1,490 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.tsx';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-destructive: hsl(var(--destructive));
+    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --color-announcement: hsl(var(--announcement));
+    --color-announcement-foreground: hsl(var(--announcement-foreground));
+}
+
+@layer components {
+    [data-platform-theme='shopindy-platform'] {
+        --radius: 0.875rem;
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --radius-xl: calc(var(--radius) + 4px);
+        --radius-2xl: calc(var(--radius) + 8px);
+        --radius-3xl: calc(var(--radius) + 12px);
+        --background: oklch(0.985 0.005 150);
+        --surface: oklch(0.985 0.005 150);
+        --surface-muted: oklch(0.965 0.01 150);
+        --foreground: oklch(0.18 0.02 240);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.18 0.02 240);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.18 0.02 240);
+        --primary: oklch(0.32 0.08 165);
+        --primary-foreground: oklch(0.985 0.005 150);
+        --accent: oklch(0.68 0.16 160);
+        --accent-foreground: oklch(0.15 0.02 165);
+        --accent-soft: oklch(0.95 0.04 160);
+        --secondary: oklch(0.96 0.01 150);
+        --secondary-foreground: oklch(0.22 0.04 165);
+        --muted: oklch(0.96 0.008 150);
+        --muted-foreground: oklch(0.5 0.02 240);
+        --destructive: oklch(0.6 0.22 27);
+        --destructive-foreground: oklch(0.985 0 0);
+        --border: oklch(0.92 0.01 150);
+        --input: oklch(0.92 0.01 150);
+        --ring: oklch(0.68 0.16 160);
+        --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -12px oklch(0 0 0 / 0.08);
+        --shadow-glow: 0 20px 60px -20px oklch(0.35 0.12 160 / 0.35);
+
+        min-height: 100vh;
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    [data-platform-theme='shopindy-platform'] * {
+        border-color: var(--border);
+    }
+
+    [data-platform-theme='shopindy-platform'] h1,
+    [data-platform-theme='shopindy-platform'] h2,
+    [data-platform-theme='shopindy-platform'] h3,
+    [data-platform-theme='shopindy-platform'] h4 {
+        text-wrap: balance;
+        letter-spacing: -0.02em;
+    }
+
+    [data-platform-theme='shopindy-platform'] p {
+        text-wrap: pretty;
+    }
+
+    .platform-button-spinner {
+        @apply h-4 w-4 rounded-full border-2 border-white/40 border-t-white;
+        animation: platform-spin 0.75s linear infinite;
+    }
+
+    .platform-alert,
+    .platform-status {
+        @apply mb-5 rounded-lg border px-3 py-2 text-sm;
+    }
+
+    .platform-alert {
+        @apply border-rose-200 bg-rose-50 text-rose-800;
+    }
+
+    .platform-status {
+        color: oklch(0.35 0.11 155);
+        background: oklch(0.97 0.03 155);
+        border-color: oklch(0.86 0.09 155);
+    }
+
+    [data-platform-theme='shopindy-platform'].bg-background,
+    [data-platform-theme='shopindy-platform'] .bg-background {
+        background-color: var(--background);
+    }
+
+    [data-platform-theme='shopindy-platform'] .bg-primary {
+        background-color: var(--primary);
+    }
+
+    [data-platform-theme='shopindy-platform'] .bg-accent {
+        background-color: var(--accent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .bg-accent\/20 {
+        background-color: color-mix(in oklab, var(--accent) 20%, transparent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .bg-primary-foreground\/5 {
+        background-color: color-mix(in oklab, var(--primary-foreground) 5%, transparent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .bg-border {
+        background-color: var(--border);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-foreground {
+        color: var(--foreground);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-primary {
+        color: var(--primary);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-primary-foreground {
+        color: var(--primary-foreground);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-primary-foreground\/90 {
+        color: color-mix(in oklab, var(--primary-foreground) 90%, transparent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-muted-foreground,
+    [data-platform-theme='shopindy-platform'] .placeholder\:text-muted-foreground::placeholder {
+        color: var(--muted-foreground);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-accent {
+        color: var(--accent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-accent-foreground {
+        color: var(--accent-foreground);
+    }
+
+    [data-platform-theme='shopindy-platform'] .text-destructive {
+        color: var(--destructive);
+    }
+
+    [data-platform-theme='shopindy-platform'] .border-input {
+        border-color: var(--input);
+    }
+
+    [data-platform-theme='shopindy-platform'] .border-border {
+        border-color: var(--border);
+    }
+
+    [data-platform-theme='shopindy-platform'] .border-primary-foreground\/15 {
+        border-color: color-mix(in oklab, var(--primary-foreground) 15%, transparent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .hover\:bg-primary\/90:hover {
+        background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .hover\:bg-accent:hover {
+        background-color: var(--accent);
+    }
+
+    [data-platform-theme='shopindy-platform'] .hover\:text-accent-foreground:hover {
+        color: var(--accent-foreground);
+    }
+
+    [data-platform-theme='shopindy-platform'] .focus-visible\:ring-ring:focus-visible {
+        --tw-ring-color: var(--ring);
+    }
+
+    .sf-container {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+        max-width: var(--store-container-max, 80rem);
+    }
+
+    .sf-input,
+    .sf-select {
+        @apply h-12 w-full rounded-[1.25rem] border border-slate-200 bg-slate-50 px-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-300 focus:bg-white focus:ring-2 focus:ring-slate-200;
+    }
+
+    .sf-button-primary,
+    .sf-button-secondary {
+        @apply inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold transition sm:text-base;
+        border-radius: var(--store-button-radius, 9999px);
+    }
+
+    .sf-button-primary {
+        @apply bg-[color:var(--store-accent)] text-white hover:opacity-90;
+    }
+
+    .sf-button-secondary {
+        @apply border border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50;
+    }
+
+    [data-storefront-theme='beauty-skincare'] {
+        --beauty-ivory: 42 38% 95%;
+        --beauty-paper: 44 44% 98%;
+        --beauty-ink: 156 18% 10%;
+        --beauty-muted: 33 18% 48%;
+        --beauty-clay: 9 35% 68%;
+        --beauty-line: 35 20% 82%;
+        --beauty-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
+        --beauty-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+        background: hsl(var(--beauty-ivory));
+        color: hsl(var(--beauty-ink));
+        font-family: var(--beauty-body);
+    }
+
+    .beauty-container {
+        @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10;
+        max-width: var(--store-container-max, 1400px);
+    }
+
+    .beauty-caps {
+        @apply text-[11px] font-semibold uppercase tracking-[0.15em];
+    }
+
+    .beauty-display {
+        font-family: var(--beauty-display);
+    }
+
+    .beauty-button {
+        @apply inline-flex min-h-12 items-center justify-center border px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] transition duration-500;
+        border-radius: var(--store-button-radius, 0px);
+    }
+
+    .beauty-button-primary {
+        @apply border-transparent text-white hover:opacity-80;
+        background: hsl(var(--beauty-ink));
+    }
+
+    .beauty-button-secondary {
+        @apply bg-transparent hover:opacity-60;
+        border-color: hsl(var(--beauty-ink));
+        color: hsl(var(--beauty-ink));
+    }
+
+    .beauty-panel {
+        border-color: hsl(var(--beauty-line));
+        background: hsl(var(--beauty-paper));
+    }
+
+    .beauty-image-fallback {
+        background:
+            radial-gradient(circle at 24% 18%, hsl(var(--beauty-clay) / 0.42), transparent 28%),
+            linear-gradient(135deg, hsl(var(--beauty-paper)), hsl(var(--beauty-ivory)));
+    }
+
+    [data-storefront-theme='velvet-vogue'] {
+        --background: 42 20% 97%;
+        --foreground: 30 12% 12%;
+        --card: 42 20% 98%;
+        --card-foreground: 30 12% 12%;
+        --popover: 42 20% 98%;
+        --popover-foreground: 30 12% 12%;
+        --primary: 30 12% 12%;
+        --primary-foreground: 42 20% 97%;
+        --secondary: 36 18% 90%;
+        --secondary-foreground: 30 12% 12%;
+        --muted: 36 12% 88%;
+        --muted-foreground: 30 8% 45%;
+        --accent: 28 30% 84%;
+        --accent-foreground: 30 12% 12%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 42 20% 97%;
+        --border: 30 10% 82%;
+        --input: 30 10% 82%;
+        --ring: 30 12% 12%;
+        --announcement: 30 12% 12%;
+        --announcement-foreground: 42 20% 97%;
+        --radius: 0px;
+
+        background: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: var(--font-body);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .container {
+        @apply mx-auto w-full max-w-[1400px] px-6;
+        max-width: var(--store-container-max, 1400px);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .font-display {
+        font-family: var(--font-display);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .font-body {
+        font-family: var(--font-body);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .text-caps {
+        @apply text-[10px] font-medium uppercase tracking-[0.16em];
+    }
+
+    [data-storefront-theme='velvet-vogue'] .text-caps-sm {
+        @apply text-[9px] font-medium uppercase tracking-[0.14em];
+    }
+
+    [data-storefront-theme='velvet-vogue'] .brand-curve {
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .press-effect {
+        @apply active:scale-[0.98];
+    }
+
+    [data-storefront-theme='velvet-vogue'] .velvet-bg-primary {
+        background: var(--store-primary);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .velvet-text-primary {
+        color: var(--store-primary);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .velvet-border-primary {
+        border-color: var(--store-primary);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .velvet-bg-accent-soft {
+        background: color-mix(in srgb, var(--store-accent) 16%, transparent);
+    }
+
+    [data-storefront-theme='velvet-vogue'] .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    [data-storefront-theme='velvet-vogue'] .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    [data-storefront-theme='velvet-vogue'] .animate-fade-in {
+        animation: velvet-fade-in 0.3s ease-out;
+    }
+
+    [data-storefront-theme='velvet-vogue'] .animate-slide-in-right {
+        animation: velvet-slide-in-right 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+}
+
+@keyframes velvet-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes velvet-slide-in-right {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes platform-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+[data-platform-theme='shopindy-platform'].bg-background,
+[data-platform-theme='shopindy-platform'] .bg-background {
+    background-color: var(--background);
+}
+
+[data-platform-theme='shopindy-platform'] .bg-primary {
+    background-color: var(--primary);
+}
+
+[data-platform-theme='shopindy-platform'] .bg-secondary {
+    background-color: var(--secondary);
+}
+
+[data-platform-theme='shopindy-platform'] .bg-accent {
+    background-color: var(--accent);
+}
+
+[data-platform-theme='shopindy-platform'] .bg-accent\/20 {
+    background-color: color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+[data-platform-theme='shopindy-platform'] .bg-primary-foreground\/5 {
+    background-color: color-mix(in oklab, var(--primary-foreground) 5%, transparent);
+}
+
+[data-platform-theme='shopindy-platform'] .bg-border {
+    background-color: var(--border);
+}
+
+[data-platform-theme='shopindy-platform'] .text-foreground {
+    color: var(--foreground);
+}
+
+[data-platform-theme='shopindy-platform'] .text-primary {
+    color: var(--primary);
+}
+
+[data-platform-theme='shopindy-platform'] .text-primary-foreground {
+    color: var(--primary-foreground);
+}
+
+[data-platform-theme='shopindy-platform'] .text-primary-foreground\/90 {
+    color: color-mix(in oklab, var(--primary-foreground) 90%, transparent);
+}
+
+[data-platform-theme='shopindy-platform'] .text-muted-foreground,
+[data-platform-theme='shopindy-platform'] .placeholder\:text-muted-foreground::placeholder {
+    color: var(--muted-foreground);
+}
+
+[data-platform-theme='shopindy-platform'] .text-accent {
+    color: var(--accent);
+}
+
+[data-platform-theme='shopindy-platform'] .text-accent-foreground {
+    color: var(--accent-foreground);
+}
+
+[data-platform-theme='shopindy-platform'] .text-destructive {
+    color: var(--destructive);
+}
+
+[data-platform-theme='shopindy-platform'] .border-input {
+    border-color: var(--input);
+}
+
+[data-platform-theme='shopindy-platform'] .border-border {
+    border-color: var(--border);
+}
+
+[data-platform-theme='shopindy-platform'] .border-primary-foreground\/15 {
+    border-color: color-mix(in oklab, var(--primary-foreground) 15%, transparent);
+}
+
+[data-platform-theme='shopindy-platform'] .hover\:bg-primary\/90:hover {
+    background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+[data-platform-theme='shopindy-platform'] .hover\:bg-accent:hover {
+    background-color: var(--accent);
+}
+
+[data-platform-theme='shopindy-platform'] .hover\:text-accent-foreground:hover {
+    color: var(--accent-foreground);
+}
+
+[data-platform-theme='shopindy-platform'] .focus-visible\:ring-ring:focus-visible {
+    --tw-ring-color: var(--ring);
+}

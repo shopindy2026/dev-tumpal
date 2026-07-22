@@ -1,0 +1,106 @@
+<h2>Merchant Payment Preferences</h2>
+<p class="subtitle">Draft direction for real per-store payment-family preferences on <code>/admin/settings/payments</code></p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">Payments Settings</div>
+    <div class="mockup-body">
+      <div style="display:grid;gap:16px;">
+        <div style="border:1px solid #dbe2ea;border-radius:16px;padding:18px;background:#f8fafc;">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;">
+            <div>
+              <div class="label">Payment account</div>
+              <h3 style="margin-top:6px;">Pending review</h3>
+              <p class="subtitle" style="margin-top:8px;">
+                Your Owned payment account exists in Xendit, but Shopindy still waits for final payment activation truth.
+              </p>
+            </div>
+            <button class="mock-button">Refresh status</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid #dbe2ea;border-radius:16px;padding:18px;background:white;">
+          <div class="label">Payment method preferences</div>
+          <h3 style="margin-top:6px;">Choose which payment families you prefer for your store</h3>
+          <p class="subtitle" style="margin-top:8px;">
+            These are merchant preferences for your store only. Supported methods may still appear in hosted payment pages depending on provider behavior.
+          </p>
+
+          <div style="display:grid;gap:12px;margin-top:18px;">
+            <div class="option" data-choice="va" onclick="toggleSelect(this)" style="cursor:default;">
+              <div class="content">
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+                  <div>
+                    <h3>Virtual Accounts</h3>
+                    <p>Preferred for stores that want familiar bank-transfer payment flows.</p>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <span style="padding:8px 12px;border-radius:999px;background:#052e16;color:white;font-size:13px;font-weight:600;">Preferred</span>
+                    <span style="padding:8px 12px;border-radius:999px;background:#e5e7eb;color:#111827;font-size:13px;font-weight:600;">Not preferred</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="option" data-choice="dd" onclick="toggleSelect(this)" style="cursor:default;">
+              <div class="content">
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+                  <div>
+                    <h3>Direct Debit</h3>
+                    <p>Useful when you want account-linked payment options available for customers.</p>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <span style="padding:8px 12px;border-radius:999px;background:#e5e7eb;color:#111827;font-size:13px;font-weight:600;">Preferred</span>
+                    <span style="padding:8px 12px;border-radius:999px;background:#7f1d1d;color:white;font-size:13px;font-weight:600;">Not preferred</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="option" data-choice="ew" onclick="toggleSelect(this)" style="cursor:default;">
+              <div class="content">
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+                  <div>
+                    <h3>E-wallets</h3>
+                    <p>Useful for fast mobile payment behavior and common digital-wallet use cases.</p>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <span style="padding:8px 12px;border-radius:999px;background:#052e16;color:white;font-size:13px;font-weight:600;">Preferred</span>
+                    <span style="padding:8px 12px;border-radius:999px;background:#e5e7eb;color:#111827;font-size:13px;font-weight:600;">Not preferred</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="option" data-choice="qr" onclick="toggleSelect(this)" style="cursor:default;">
+              <div class="content">
+                <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+                  <div>
+                    <h3>QR Codes</h3>
+                    <p>Useful for customers who prefer scan-to-pay flows such as QRIS-style payment.</p>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <span style="padding:8px 12px;border-radius:999px;background:#052e16;color:white;font-size:13px;font-weight:600;">Preferred</span>
+                    <span style="padding:8px 12px;border-radius:999px;background:#e5e7eb;color:#111827;font-size:13px;font-weight:600;">Not preferred</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
+            <button class="mock-button">Save preferences</button>
+            <button class="mock-button" style="background:#e5e7eb;color:#111827;">Reset to default</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid #dbe2ea;border-radius:16px;padding:18px;background:#eff6ff;">
+          <div class="label">Master Name truth</div>
+          <p style="margin-top:8px;">
+            Some provider or customer-facing payment surfaces may still show the platform Master Name rather than the merchant business name.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,478 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+@layer components {
+    .fi-panel-admin .fi-sidebar {
+        @apply border-e border-gray-950/10 bg-white dark:border-white/10 dark:bg-gray-950;
+    }
+
+    .fi-panel-admin .fi-sidebar-nav {
+        @apply gap-y-2 px-3 py-3;
+    }
+
+    .fi-panel-admin .fi-sidebar-nav-groups {
+        @apply gap-y-1.5;
+    }
+
+    .fi-panel-admin .fi-sidebar-group {
+        @apply gap-y-0.5;
+    }
+
+    .fi-panel-admin .fi-sidebar-group + .fi-sidebar-group {
+        @apply border-t border-gray-200/80 pt-1.5 dark:border-white/10;
+    }
+
+    .fi-panel-admin .fi-sidebar-group-label {
+        @apply px-3 text-[0.66rem] font-semibold uppercase leading-4 text-gray-400 dark:text-gray-500;
+    }
+
+    .fi-panel-admin .fi-sidebar-group-items,
+    .fi-panel-admin .fi-sidebar-sub-group-items {
+        @apply gap-y-px;
+    }
+
+    .fi-panel-admin .fi-sidebar-group-btn,
+    .fi-panel-admin .fi-sidebar-group-dropdown-trigger-btn {
+        @apply px-2 py-1.5;
+    }
+
+    .fi-panel-admin .fi-sidebar-item-btn,
+    .fi-panel-admin .fi-sidebar-database-notifications-btn {
+        @apply justify-start gap-x-2 rounded-md border-s-2 border-transparent px-2.5 py-1.5 shadow-none;
+    }
+
+    .fi-panel-admin .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn {
+        @apply hover:bg-gray-100 focus-visible:bg-gray-100 dark:hover:bg-white/5 dark:focus-visible:bg-white/5;
+    }
+
+    .fi-panel-admin .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+        @apply border-primary-600 bg-primary-50 font-medium dark:border-primary-400 dark:bg-primary-500/10;
+    }
+
+    .fi-panel-admin .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+    .fi-panel-admin .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+        @apply text-primary-700 dark:text-primary-300;
+    }
+
+    .fi-panel-admin .fi-sidebar-item-label {
+        @apply text-[0.84rem] font-medium;
+    }
+
+    .fi-panel-admin .fi-sidebar-footer {
+        @apply mx-3 mt-auto gap-y-1.5 border-t border-gray-200/80 pt-2 dark:border-white/10;
+    }
+
+    .merchant-admin-page-tabs,
+    .orders-list-page .orders-payment-tabs,
+    .deliveries-list-page .deliveries-quick-view-tabs {
+        @apply inline-flex w-fit max-w-max rounded-lg border border-gray-200 bg-white p-1 shadow-sm dark:border-white/10 dark:bg-gray-900;
+    }
+
+    .merchant-admin-page-tabs .fi-tabs-item,
+    .orders-list-page .orders-payment-tabs .fi-tabs-item,
+    .deliveries-list-page .deliveries-quick-view-tabs .fi-tabs-item {
+        @apply rounded-md px-3;
+    }
+
+    .orders-list-page .fi-ta-header-toolbar {
+        @apply items-center;
+    }
+
+    .orders-list-page .fi-ta-header-toolbar > div:last-child {
+        @apply grow-0 shrink-0;
+    }
+
+    .orders-list-page .fi-ta-search-field {
+        @apply w-auto min-w-0 shrink-0;
+    }
+
+    .orders-list-page .fi-ta-search-field .fi-input-wrp {
+        @apply w-auto min-w-0 rounded-xl border border-gray-200 bg-white px-1 shadow-sm dark:border-white/10 dark:bg-gray-900;
+    }
+
+    .orders-list-page .fi-ta-search-field input {
+        @apply w-16 bg-transparent sm:w-20;
+    }
+
+    .deliveries-list-page .fi-ta-header-toolbar {
+        @apply items-center;
+    }
+
+    .deliveries-list-page .fi-ta-header-toolbar > div:last-child {
+        @apply grow-0 shrink-0;
+    }
+
+    .deliveries-list-page .fi-ta-search-field {
+        @apply w-auto min-w-0 shrink-0;
+    }
+
+    .deliveries-list-page .fi-ta-search-field .fi-input-wrp {
+        @apply w-auto min-w-0 rounded-xl border border-gray-200 bg-white px-1 shadow-sm dark:border-white/10 dark:bg-gray-900;
+    }
+
+    .deliveries-list-page .fi-ta-search-field input {
+        @apply w-16 bg-transparent sm:w-20;
+    }
+
+    .merchant-payments-dashboard {
+        @apply gap-5;
+    }
+
+    .merchant-payments-column {
+        @apply gap-5;
+    }
+
+    .merchant-dashboard {
+        @apply gap-5;
+    }
+
+    .merchant-dashboard .fi-wi-stats-overview-stat,
+    .merchant-dashboard .fi-section:not(.fi-section-not-contained),
+    .merchant-dashboard .fi-ta-ctn {
+        @apply border-gray-200/90 shadow-sm dark:border-white/10;
+    }
+
+    .merchant-dashboard .fi-section-not-contained {
+        @apply border-0 shadow-none;
+    }
+
+    .merchant-dashboard .fi-wi-stats-overview-stat {
+        @apply rounded-xl p-4;
+    }
+
+    .merchant-dashboard .fi-wi-stats-overview-stat-content {
+        @apply gap-y-1;
+    }
+
+    .merchant-dashboard .fi-wi-stats-overview-stat-value {
+        @apply text-xl;
+    }
+
+    .merchant-dashboard .fi-wi-stats-overview-stat-description {
+        @apply text-xs;
+    }
+
+    .merchant-dashboard-announcements,
+    .merchant-dashboard-announcements > .fi-section {
+        @apply h-full;
+    }
+
+    .merchant-dashboard-compact-table .fi-ta-header {
+        @apply px-4 py-3;
+    }
+
+    .merchant-dashboard-compact-table .fi-ta-cell {
+        @apply py-2.5;
+    }
+
+    .merchant-dashboard-sales-filter {
+        @apply flex flex-wrap items-center justify-end gap-2;
+    }
+
+    .merchant-dashboard-sales-filter .fi-input-wrp {
+        @apply w-auto min-w-32;
+    }
+
+    .merchant-payments-card .fi-section {
+        @apply rounded-xl border border-gray-200/80 bg-white shadow-sm ring-0 dark:border-white/10 dark:bg-gray-900;
+    }
+
+    .merchant-payments-card .fi-section-header {
+        @apply pb-2;
+    }
+
+    .merchant-payments-card .fi-section-header-heading {
+        @apply text-base font-semibold text-gray-950 dark:text-white;
+    }
+
+    .merchant-payments-card .fi-section-header-description {
+        @apply mt-1 text-sm text-gray-500 dark:text-gray-400;
+    }
+
+    .merchant-payments-summary {
+        @apply grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)] xl:items-center;
+    }
+
+    .merchant-payments-summary-metrics {
+        @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+    }
+
+    .merchant-payments-summary-metric {
+        @apply flex items-center gap-3;
+    }
+
+    .merchant-payments-summary-label {
+        @apply text-xs font-medium text-gray-500 dark:text-gray-400;
+    }
+
+    .merchant-payments-summary-value {
+        @apply mt-1 block text-sm font-semibold text-gray-950 dark:text-white;
+    }
+
+    .merchant-payments-icon,
+    .merchant-payments-status-dot {
+        @apply inline-grid shrink-0 place-items-center rounded-full text-xs font-bold;
+    }
+
+    .merchant-payments-icon {
+        @apply h-9 w-9;
+    }
+
+    .merchant-payments-status-dot {
+        @apply h-4 w-4 text-[0.6rem];
+    }
+
+    .merchant-payments-icon-success,
+    .merchant-payments-status-dot-success {
+        @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300;
+    }
+
+    .merchant-payments-icon-danger,
+    .merchant-payments-status-dot-danger {
+        @apply bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300;
+    }
+
+    .merchant-payments-icon-warning,
+    .merchant-payments-status-dot-warning {
+        @apply bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300;
+    }
+
+    .merchant-payments-icon-info {
+        @apply bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300;
+    }
+
+    .merchant-payments-icon-neutral,
+    .merchant-payments-status-dot-neutral {
+        @apply bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300;
+    }
+
+    .merchant-payments-pill {
+        @apply mt-1 inline-flex w-fit items-center rounded-md px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .merchant-payments-pill-success {
+        @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300;
+    }
+
+    .merchant-payments-pill-danger {
+        @apply bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300;
+    }
+
+    .merchant-payments-pill-warning {
+        @apply bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300;
+    }
+
+    .merchant-payments-pill-info {
+        @apply bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300;
+    }
+
+    .merchant-payments-pill-neutral {
+        @apply bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300;
+    }
+
+    .merchant-payments-next-step {
+        @apply flex items-center gap-4 rounded-lg border border-gray-200 bg-gray-50/70 px-5 py-4 text-sm text-gray-600 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-gray-300;
+    }
+
+    .merchant-payments-next-step-icon {
+        @apply grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gray-200 bg-white text-base font-semibold text-gray-600 shadow-sm dark:border-white/10 dark:bg-gray-950 dark:text-gray-300;
+    }
+
+    .merchant-payments-next-step-title {
+        @apply font-semibold text-gray-950 dark:text-white;
+    }
+
+    .merchant-payments-count-pill {
+        @apply inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-semibold text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-300;
+    }
+
+    .merchant-payments-methods .merchant-payment-method-list.fi-fo-checkbox-list-options {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.55rem 1.25rem !important;
+        align-items: start;
+    }
+
+    @media (max-width: 767px) {
+        .merchant-payments-methods .merchant-payment-method-list.fi-fo-checkbox-list-options {
+            grid-template-columns: minmax(0, 1fr) !important;
+        }
+    }
+
+    .merchant-payments-methods .fi-fo-checkbox-list-option-ctn {
+        @apply rounded-lg border border-gray-200 bg-white shadow-sm transition hover:border-gray-300 hover:bg-gray-50/50 dark:border-white/10 dark:bg-gray-950 dark:hover:border-white/20 dark:hover:bg-white/5;
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-height: 2.45rem !important;
+        overflow: visible !important;
+    }
+
+    .merchant-payments-methods .fi-fo-checkbox-list-option-ctn:has(.fi-checkbox-input:checked) {
+        @apply border-gray-200 bg-white shadow-sm ring-0 dark:border-white/10 dark:bg-gray-950;
+    }
+
+    .merchant-payments-methods .fi-fo-checkbox-list-option {
+        @apply flex cursor-pointer items-center gap-2.5 px-2.5;
+        align-items: center !important;
+        min-height: 2.45rem !important;
+        height: auto !important;
+        width: 100% !important;
+        padding-block: 0 !important;
+    }
+
+    .merchant-payments-methods .fi-fo-checkbox-list-option-text {
+        @apply min-w-0 flex-1;
+        display: flex !important;
+        align-items: center !important;
+        min-height: 2.45rem !important;
+        height: auto !important;
+        line-height: 1.1 !important;
+    }
+
+    .merchant-payments-methods .fi-fo-checkbox-list-option-label {
+        @apply block;
+        display: flex !important;
+        align-items: center !important;
+        min-height: 2.45rem !important;
+        height: auto !important;
+        line-height: 1.1 !important;
+    }
+
+    .merchant-payments-methods .merchant-payment-checkbox.fi-checkbox-input {
+        @apply relative h-3.5 w-3.5 shrink-0 rounded border border-gray-300 bg-white shadow-none transition dark:border-white/20 dark:bg-gray-900;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        accent-color: #2563eb !important;
+        background-color: #ffffff !important;
+        border-color: #d1d5db !important;
+        color: #2563eb !important;
+        margin-block: 0 !important;
+    }
+
+    .merchant-payments-methods .merchant-payment-checkbox.fi-checkbox-input:checked {
+        @apply border-blue-600 bg-blue-600 dark:border-blue-500 dark:bg-blue-500;
+        background-color: #2563eb !important;
+        border-color: #2563eb !important;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8.25 6.75 11 12 5' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 0.625rem 0.625rem;
+    }
+
+    .merchant-payments-methods .merchant-payment-checkbox.fi-checkbox-input:focus,
+    .merchant-payments-methods .merchant-payment-checkbox.fi-checkbox-input:focus-visible {
+        @apply border-blue-500 ring-2 ring-blue-500/20 ring-offset-0 dark:border-blue-400 dark:ring-blue-400/25;
+    }
+
+    .merchant-payment-method-label {
+        @apply inline-flex min-w-0 items-center gap-2.5 text-[0.78rem] font-semibold text-gray-950 dark:text-white;
+        line-height: 1.1 !important;
+    }
+
+    .merchant-payment-method-name {
+        @apply min-w-0 truncate;
+        line-height: 1.1 !important;
+    }
+
+    .merchant-payment-logo-img {
+        @apply h-4 w-8 shrink-0 object-contain;
+        display: block;
+        filter: saturate(0.65);
+        opacity: 0.82;
+    }
+
+    .merchant-payment-logo-fallback {
+        @apply inline-flex h-4 w-8 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-gray-50 text-[0.5rem] font-bold leading-none text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-gray-300;
+    }
+
+    .merchant-payments-method-helper {
+        @apply inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400;
+    }
+
+    .merchant-payments-helper-icon {
+        @apply inline-grid h-4 w-4 place-items-center rounded-full border border-gray-300 text-[0.62rem] font-semibold text-gray-500 dark:border-white/20 dark:text-gray-400;
+    }
+
+    .merchant-payments-fee-helper {
+        @apply text-sm text-gray-500 dark:text-gray-400;
+    }
+
+    .merchant-payments-save-actions .fi-ac {
+        @apply w-full;
+    }
+
+    .merchant-payments-save-actions .fi-btn {
+        @apply w-full justify-center bg-blue-600 text-white shadow-sm hover:bg-blue-700 focus-visible:ring-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400;
+    }
+
+    .merchant-payments-detail-list,
+    .merchant-payments-checklist,
+    .merchant-payments-next-list {
+        @apply grid gap-3;
+    }
+
+    .merchant-payments-detail-row,
+    .merchant-payments-checklist-row,
+    .merchant-payments-next-row {
+        @apply grid items-center gap-3 text-sm;
+    }
+
+    .merchant-payments-detail-row {
+        @apply grid-cols-[minmax(7rem,1fr)_auto];
+    }
+
+    .merchant-payments-checklist-row {
+        @apply grid-cols-[auto_minmax(0,1fr)_auto_auto];
+    }
+
+    .merchant-payments-next-row {
+        @apply grid-cols-[auto_minmax(0,1fr)_auto];
+    }
+
+    .merchant-payments-detail-label,
+    .merchant-payments-checklist-label {
+        @apply font-medium text-gray-700 dark:text-gray-200;
+    }
+
+    .merchant-payments-detail-value {
+        @apply text-sm font-semibold text-gray-950 dark:text-white;
+    }
+
+    .merchant-payments-checklist-chevron,
+    .merchant-payments-next-chevron {
+        @apply text-gray-400 dark:text-gray-500;
+    }
+
+    .merchant-payments-next-row strong,
+    .merchant-payments-fee-block strong {
+        @apply block text-sm font-semibold text-gray-950 dark:text-white;
+    }
+
+    .merchant-payments-next-row small,
+    .merchant-payments-fee-block small {
+        @apply block text-sm text-gray-500 dark:text-gray-400;
+    }
+
+    .merchant-payments-fee-grid {
+        @apply grid gap-3 md:grid-cols-3;
+    }
+
+    .merchant-payments-fee-block {
+        @apply flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-gray-950;
+    }
+
+    .merchant-payments-fee-helper {
+        @apply mt-4;
+    }
+
+    .merchant-payments-empty-state {
+        @apply rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-400/20 dark:bg-red-500/10 dark:text-red-100;
+    }
+
+    .merchant-payments-empty-state-title {
+        @apply font-semibold;
+    }
+}

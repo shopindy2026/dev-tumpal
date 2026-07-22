@@ -1,0 +1,968 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1405 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(PRODUCTION BYO DOMAINS WITH CADDY) Tj
+T*
+() Tj
+T*
+(Date: 2026-04-24) Tj
+T*
+() Tj
+T*
+(GOAL) Tj
+T*
+() Tj
+T*
+(Use Caddy as the public edge for:) Tj
+T*
+() Tj
+T*
+(* Shopindy-owned storefront hosts) Tj
+T*
+(* BYO custom domains) Tj
+T*
+() Tj
+T*
+(while keeping the existing nginx/Laravel split behind it.) Tj
+T*
+() Tj
+T*
+(FINAL ARCHITECTURE) Tj
+T*
+() Tj
+T*
+(Public edge:) Tj
+T*
+() Tj
+T*
+(* Caddy listens on `:80` and `:443`) Tj
+T*
+(* Caddy handles automatic HTTPS) Tj
+T*
+(* Caddy handles on-demand TLS for BYO domains) Tj
+T*
+() Tj
+T*
+(Internal services:) Tj
+T*
+() Tj
+T*
+(* nginx platform web on `127.0.0.1:8081`) Tj
+T*
+(* nginx central app on `127.0.0.1:8082`) Tj
+T*
+(* nginx tenant storefront on `127.0.0.1:8083`) Tj
+T*
+() Tj
+T*
+(Suggested production host split:) Tj
+T*
+() Tj
+T*
+(* `shopindy.id` -> platform web) Tj
+T*
+(* `app.shopindy.id` -> central app/admin) Tj
+T*
+(* `stores.shopindy.id` -> shared storefront edge hostname for merchant `www` CNAME records) Tj
+T*
+() Tj
+T*
+(BYO merchant DNS:) Tj
+T*
+() Tj
+T*
+(* apex/root: `A @ -> <storefront edge IPv4>`) Tj
+T*
+(* `www`: `CNAME www -> stores.shopindy.id`) Tj
+T*
+() Tj
+T*
+(Do not point merchant `www` to `app.shopindy.id`.) Tj
+T*
+() Tj
+T*
+(NGINX LAYOUT) Tj
+T*
+() Tj
+T*
+(Move existing nginx sites off public `80/443` and onto localhost ports.) Tj
+T*
+() Tj
+T*
+(Example tenant config:) Tj
+T*
+() Tj
+T*
+(```nginx) Tj
+T*
+(server {) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 1567 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(    listen 127.0.0.1:8083;) Tj
+T*
+(    server_name _;) Tj
+T*
+() Tj
+T*
+(    root /var/www/shopindy/backend/public;) Tj
+T*
+(    index index.php index.html;) Tj
+T*
+(    client_max_body_size 20M;) Tj
+T*
+() Tj
+T*
+(    access_log /var/log/nginx/shopindy-tenant-access.log;) Tj
+T*
+(    error_log /var/log/nginx/shopindy-tenant-error.log;) Tj
+T*
+() Tj
+T*
+(    location / {) Tj
+T*
+(        try_files $uri $uri/ /index.php?$query_string;) Tj
+T*
+(    }) Tj
+T*
+() Tj
+T*
+(    location ~ \\.php$ {) Tj
+T*
+(        include snippets/fastcgi-php.conf;) Tj
+T*
+(        fastcgi_pass unix:/run/php/php8.3-fpm.sock;) Tj
+T*
+(        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;) Tj
+T*
+(    }) Tj
+T*
+(}) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Example platform web config:) Tj
+T*
+() Tj
+T*
+(```nginx) Tj
+T*
+(server {) Tj
+T*
+(    listen 127.0.0.1:8081;) Tj
+T*
+(    server_name shopindy.id;) Tj
+T*
+() Tj
+T*
+(    location / {) Tj
+T*
+(        proxy_pass http://127.0.0.1:3000;) Tj
+T*
+(        proxy_http_version 1.1;) Tj
+T*
+() Tj
+T*
+(        proxy_set_header Host $host;) Tj
+T*
+(        proxy_set_header X-Real-IP $remote_addr;) Tj
+T*
+(        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;) Tj
+T*
+(        proxy_set_header X-Forwarded-Proto $scheme;) Tj
+T*
+(        proxy_set_header Upgrade $http_upgrade;) Tj
+T*
+(        proxy_set_header Connection "upgrade";) Tj
+T*
+(        proxy_cache_bypass $http_upgrade;) Tj
+T*
+(    }) Tj
+T*
+(}) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Example central app config:) Tj
+T*
+() Tj
+T*
+(```nginx) Tj
+T*
+(server {) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1633 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(    listen 127.0.0.1:8082;) Tj
+T*
+(    server_name app.shopindy.id;) Tj
+T*
+() Tj
+T*
+(    root /var/www/shopindy/backend/public;) Tj
+T*
+(    index index.php index.html;) Tj
+T*
+(    client_max_body_size 20M;) Tj
+T*
+() Tj
+T*
+(    location / {) Tj
+T*
+(        try_files $uri $uri/ /index.php?$query_string;) Tj
+T*
+(    }) Tj
+T*
+() Tj
+T*
+(    location ~ \\.php$ {) Tj
+T*
+(        include snippets/fastcgi-php.conf;) Tj
+T*
+(        fastcgi_pass unix:/run/php/php8.3-fpm.sock;) Tj
+T*
+(        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;) Tj
+T*
+(    }) Tj
+T*
+(}) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Validate and reload nginx:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo nginx -t) Tj
+T*
+(sudo systemctl reload nginx) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(CADDY INSTALL) Tj
+T*
+() Tj
+T*
+(Install from the official package repository.) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https curl) Tj
+T*
+(curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o ) Tj
+T*
+(/usr/share/keyrings/caddy-stable-archive-keyring.gpg) Tj
+T*
+(curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee ) Tj
+T*
+(/etc/apt/sources.list.d/caddy-stable.list) Tj
+T*
+(sudo chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg) Tj
+T*
+(sudo chmod o+r /etc/apt/sources.list.d/caddy-stable.list) Tj
+T*
+(sudo apt update) Tj
+T*
+(sudo apt install caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(SYSTEMD SETUP) Tj
+T*
+() Tj
+T*
+(Yes, Caddy should be managed by systemd and enabled on boot.) Tj
+T*
+() Tj
+T*
+(Check status:) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1013 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(```bash) Tj
+T*
+(sudo systemctl status caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Enable automatic startup after reboots:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo systemctl enable --now caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Confirm:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo systemctl is-enabled caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Expected:) Tj
+T*
+() Tj
+T*
+(```text) Tj
+T*
+(enabled) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(If you set or change environment variables for the service, reload systemd and restart ) Tj
+T*
+(Caddy:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo systemctl daemon-reload) Tj
+T*
+(sudo systemctl restart caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(CADDY_ASK_TOKEN) Tj
+T*
+() Tj
+T*
+(Generate a long random token:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(openssl rand -hex 32) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Add it to Laravel `.env`:) Tj
+T*
+() Tj
+T*
+(```env) Tj
+T*
+(CADDY_ASK_TOKEN=YOUR_LONG_RANDOM_TOKEN) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Add the same token to the Caddy systemd override:) Tj
+T*
+() Tj
+T*
+(Path:) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1117 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(`/etc/systemd/system/caddy.service.d/override.conf`) Tj
+T*
+() Tj
+T*
+(```ini) Tj
+T*
+([Service]) Tj
+T*
+(Environment="CADDY_ASK_TOKEN=YOUR_LONG_RANDOM_TOKEN") Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Then:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo systemctl daemon-reload) Tj
+T*
+(sudo systemctl restart caddy) Tj
+T*
+(sudo systemctl show caddy --property=Environment) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(PRODUCTION CADDYFILE) Tj
+T*
+() Tj
+T*
+(Path:) Tj
+T*
+() Tj
+T*
+(`/etc/caddy/Caddyfile`) Tj
+T*
+() Tj
+T*
+(```caddy) Tj
+T*
+({) Tj
+T*
+(    email ops@shopindy.id) Tj
+T*
+() Tj
+T*
+(    on_demand_tls {) Tj
+T*
+(        ask https://app.shopindy.id/internal/domains/tls-allowed?token={$CADDY_ASK_TOKEN}) Tj
+T*
+(    }) Tj
+T*
+(}) Tj
+T*
+() Tj
+T*
+(shopindy.id {) Tj
+T*
+(    reverse_proxy 127.0.0.1:8081) Tj
+T*
+(}) Tj
+T*
+() Tj
+T*
+(app.shopindy.id {) Tj
+T*
+(    reverse_proxy 127.0.0.1:8082) Tj
+T*
+(}) Tj
+T*
+() Tj
+T*
+(stores.shopindy.id {) Tj
+T*
+(    reverse_proxy 127.0.0.1:8083) Tj
+T*
+(}) Tj
+T*
+() Tj
+T*
+(https:// {) Tj
+T*
+(    tls {) Tj
+T*
+(        on_demand) Tj
+T*
+(    }) Tj
+T*
+() Tj
+T*
+(    reverse_proxy 127.0.0.1:8083) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 1510 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(}) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Validate and load:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo caddy validate --config /etc/caddy/Caddyfile) Tj
+T*
+(sudo systemctl restart caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Do not leave `debug` enabled in production because it can expose sensitive request details ) Tj
+T*
+(in logs.) Tj
+T*
+() Tj
+T*
+(REPO FILES REQUIRED) Tj
+T*
+() Tj
+T*
+(CADDY ASK ENDPOINT AND CONFIG) Tj
+T*
+() Tj
+T*
+(* `app/Http/Controllers/InternalDomainTlsAllowedController.php`) Tj
+T*
+(* `routes/web.php`) Tj
+T*
+(* `config/services.php`) Tj
+T*
+() Tj
+T*
+(HTTPS/PROXY BEHAVIOR) Tj
+T*
+() Tj
+T*
+(* `bootstrap/app.php`) Tj
+T*
+() Tj
+T*
+(STOREFRONT ACTIVATION AND ROUTING BEHAVIOR) Tj
+T*
+() Tj
+T*
+(* `app/Http/Middleware/RedirectToPrimaryDomain.php`) Tj
+T*
+(* `app/Http/Middleware/ResolveStoreFromHost.php`) Tj
+T*
+(* `app/Support/CentralAppHostResolver.php`) Tj
+T*
+(* `app/Services/ExternalDomainReadinessService.php`) Tj
+T*
+() Tj
+T*
+(TESTS) Tj
+T*
+() Tj
+T*
+(* `tests/Feature/CaddyTlsDomainAskEndpointTest.php`) Tj
+T*
+(* `tests/Feature/TenantDomainResolutionTest.php`) Tj
+T*
+(* `tests/Feature/MerchantPaymentsSettingsDomainsTest.php`) Tj
+T*
+() Tj
+T*
+(WHAT EACH APP CHANGE DOES) Tj
+T*
+() Tj
+T*
+(`INTERNALDOMAINTLSALLOWEDCONTROLLER`) Tj
+T*
+() Tj
+T*
+(* Accepts Caddy ask requests) Tj
+T*
+(* Verifies the shared token) Tj
+T*
+(* Allows apex custom domains that are eligible for TLS issuance) Tj
+T*
+(* Allows `www.<apex>` for an eligible apex custom domain) Tj
+T*
+() Tj
+T*
+(`BOOTSTRAP/APP.PHP`) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 1785 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+() Tj
+T*
+(* Trusts forwarded headers from localhost) Tj
+T*
+(* Keeps redirects and generated URLs on `https` behind Caddy) Tj
+T*
+() Tj
+T*
+(`REDIRECTTOPRIMARYDOMAIN`) Tj
+T*
+() Tj
+T*
+(* Lets `pending_ssl` custom domains serve directly during activation) Tj
+T*
+(* Prevents readiness checks from being redirected back to the identity domain) Tj
+T*
+() Tj
+T*
+(`RESOLVESTOREFROMHOST`) Tj
+T*
+() Tj
+T*
+(* Resolves a storefront by hostname) Tj
+T*
+(* During provisioning, lets `www.<apex>` resolve through the apex custom domain before the ) Tj
+T*
+(dedicated `www` row exists) Tj
+T*
+() Tj
+T*
+(`CENTRALAPPHOSTRESOLVER`) Tj
+T*
+() Tj
+T*
+(* Avoids treating the temporary provisioning `www` companion host as a central app host in ) Tj
+T*
+(local/testing) Tj
+T*
+() Tj
+T*
+(`EXTERNALDOMAINREADINESSSERVICE`) Tj
+T*
+() Tj
+T*
+(* Promotes domains from `pending_dns` to `pending_ssl` to `active`) Tj
+T*
+(* Refreshes `updated_at` even when the status does not change, so "Last checked" stays ) Tj
+T*
+(current) Tj
+T*
+(* Creates the active `www` companion row when readiness is complete) Tj
+T*
+() Tj
+T*
+(MERCHANT FLOW) Tj
+T*
+() Tj
+T*
+(1. Merchant adds `example.com`) Tj
+T*
+(2. App stores it as `pending_dns`) Tj
+T*
+(3. Merchant sets DNS:) Tj
+T*
+(   - `A @ -> <storefront edge IPv4>`) Tj
+T*
+(   - `CNAME www -> stores.shopindy.id`) Tj
+T*
+(4. First allowed HTTPS request reaches Caddy) Tj
+T*
+(5. Caddy asks Laravel whether the domain is allowed) Tj
+T*
+(6. Laravel returns `200`) Tj
+T*
+(7. Caddy obtains the certificate) Tj
+T*
+(8. Retry verification checks:) Tj
+T*
+(   - apex DNS) Tj
+T*
+(   - `www` DNS) Tj
+T*
+(   - apex HTTPS) Tj
+T*
+(   - `www` HTTPS) Tj
+T*
+(9. Domain becomes `active`) Tj
+T*
+(10. Merchant sets it as primary) Tj
+T*
+() Tj
+T*
+(CURRENT ACTIVATION BEHAVIOR) Tj
+T*
+() Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 1295 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(Right now activation still depends on the user pressing **Retry verification**.) Tj
+T*
+() Tj
+T*
+(That is acceptable for now and production-safe.) Tj
+T*
+() Tj
+T*
+(The later improvement is:) Tj
+T*
+() Tj
+T*
+(* queue a background verification job) Tj
+T*
+(* warm HTTPS for apex and `www`) Tj
+T*
+(* automatically promote the domain to `active`) Tj
+T*
+(* keep Retry verification as a manual fallback) Tj
+T*
+() Tj
+T*
+(DEPLOY CHECKLIST) Tj
+T*
+() Tj
+T*
+(1. Install Caddy) Tj
+T*
+(2. Move nginx sites to localhost ports) Tj
+T*
+(3. Add the Caddy systemd override with `CADDY_ASK_TOKEN`) Tj
+T*
+(4. Run:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo systemctl daemon-reload) Tj
+T*
+(sudo systemctl enable --now caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(5. Deploy repo changes) Tj
+T*
+(6. Run:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(php artisan optimize:clear) Tj
+T*
+(php artisan config:cache) Tj
+T*
+(php artisan route:cache) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(7. Validate and restart Caddy) Tj
+T*
+(8. Verify:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(curl -I https://example.com) Tj
+T*
+(curl -I https://www.example.com) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(9. Retry verification in admin) Tj
+T*
+(10. Set primary once active) Tj
+T*
+() Tj
+T*
+(USEFUL COMMANDS) Tj
+T*
+() Tj
+T*
+(Check Caddy listeners:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 595 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+(sudo ss -tulpn | grep -E ':80|:443|:8081|:8082|:8083') Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Check Caddy logs:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo journalctl -u caddy -n 100 --no-pager -l) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Check live Caddy logs:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo journalctl -u caddy -f -l) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Check Caddy service enablement:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(sudo systemctl is-enabled caddy) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(Check Laravel route:) Tj
+T*
+() Tj
+T*
+(```bash) Tj
+T*
+(php artisan route:list | grep tls-allowed) Tj
+T*
+(```) Tj
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Type /Pages /Count 9 /Kids [ 3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R ] >>
+endobj
+21 0 obj
+<< /Type /Catalog /Pages 20 0 R >>
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000001542 00000 n 
+0000001669 00000 n 
+0000003288 00000 n 
+0000003415 00000 n 
+0000005100 00000 n 
+0000005227 00000 n 
+0000006292 00000 n 
+0000006419 00000 n 
+0000007589 00000 n 
+0000007718 00000 n 
+0000009281 00000 n 
+0000009410 00000 n 
+0000011248 00000 n 
+0000011377 00000 n 
+0000012725 00000 n 
+0000012854 00000 n 
+0000013501 00000 n 
+0000013630 00000 n 
+0000013743 00000 n 
+trailer
+<< /Size 22 /Root 21 0 R >>
+startxref
+13794
+%%EOF
